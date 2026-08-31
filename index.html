@@ -1,0 +1,1556 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian & Gold — The Premier Men's Grooming Lounge</title>
+
+  <!-- ============================================================
+       GOOGLE FONTS
+       Playfair Display - elegant serif for headings
+       Inter           - clean sans-serif for body text
+  ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ============================================================
+       TAILWIND CSS - loaded via CDN
+  ============================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ============================================================
+       TAILWIND CONFIG - custom design tokens
+  ============================================================ -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: "#1a1a2e",
+              light:   "#16213e",
+              mid:     "#0f3460",
+            },
+            gold: {
+              DEFAULT: "#c9a84c",
+              light:   "#e8c97a",
+              dark:    "#a07c2d",
+            },
+            cream: {
+              DEFAULT: "#f5f0e8",
+              muted:   "#c8bfaf",
+            },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', "Georgia", "serif"],
+            body:    ["Inter", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- ============================================================
+       GLOBAL BASE STYLES
+  ============================================================ -->
+  <style>
+    body {
+      background-color: #1a1a2e;
+      color: #f5f0e8;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    /* Smooth gold underline for nav links */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background-color: #c9a84c;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Reusable gold line divider */
+    .gold-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, #c9a84c, #e8c97a);
+      margin: 0 auto;
+    }
+
+    /* ------------------------------------------------
+       HERO SECTION STYLES
+    ------------------------------------------------ */
+
+    /* Full-screen hero with background photo */
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center top;
+    }
+
+    /* Dark gradient overlay so text is readable over the photo */
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26, 26, 46, 0.55) 0%,
+        rgba(26, 26, 46, 0.80) 60%,
+        rgba(26, 26, 46, 0.97) 100%
+      );
+      z-index: 1;
+    }
+
+    /* All hero content sits above the overlay */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 1.5rem;
+    }
+
+    /* Animated fade-up for hero elements */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up-1 { animation: fadeUp 0.9s ease forwards; }
+    .fade-up-2 { animation: fadeUp 0.9s ease 0.2s forwards; opacity: 0; }
+    .fade-up-3 { animation: fadeUp 0.9s ease 0.4s forwards; opacity: 0; }
+    .fade-up-4 { animation: fadeUp 0.9s ease 0.6s forwards; opacity: 0; }
+    .fade-up-5 { animation: fadeUp 0.9s ease 0.8s forwards; opacity: 0; }
+
+    /* Gold shimmer CTA button */
+    .btn-gold {
+      display: inline-block;
+      background: linear-gradient(135deg, #c9a84c, #e8c97a, #c9a84c);
+      background-size: 200% auto;
+      color: #1a1a2e;
+      font-weight: 700;
+      padding: 1rem 2.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      transition: background-position 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 0 rgba(201,168,76,0);
+    }
+    .btn-gold:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35);
+    }
+
+    /* Ghost/outline secondary button */
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid #c9a84c;
+      color: #c9a84c;
+      font-weight: 600;
+      padding: 1rem 2.5rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(201, 168, 76, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll indicator bounce */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+    .scroll-bounce {
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    /* ------------------------------------------------
+       CONTACT BANNER STYLES
+    ------------------------------------------------ */
+    .contact-banner {
+      background: linear-gradient(135deg, #16213e 0%, #0f3460 50%, #16213e 100%);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Subtle decorative glow blob in background */
+    .contact-banner::before {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Main WhatsApp button in the contact banner */
+    .whatsapp-main-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #25d366;
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 1rem 2.4rem;
+      letter-spacing: 0.06em;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.25);
+    }
+    .whatsapp-main-btn:hover {
+      background: #20ba58;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(37,211,102,0.4);
+    }
+
+    /* CTA reveal animation */
+    .cta-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .cta-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ------------------------------------------------
+       FOOTER STYLES
+    ------------------------------------------------ */
+    .site-footer {
+      background: #0d0d1a;
+      border-top: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .footer-heading {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #c9a84c;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-links a {
+      font-size: 0.83rem;
+      color: #c8bfaf;
+      transition: color 0.3s ease, padding-left 0.3s ease;
+      display: inline-block;
+    }
+    .footer-links a:hover { color: #c9a84c; padding-left: 4px; }
+
+    .footer-contact-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+    .footer-contact-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.82rem; color: #c8bfaf; line-height: 1.6; }
+    .footer-contact-list svg { flex-shrink: 0; margin-top: 3px; }
+
+    /* Social icon buttons */
+    .social-icon {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center;
+      color: #c8bfaf;
+      transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+    }
+    .social-icon:hover {
+      border-color: #c9a84c;
+      color: #c9a84c;
+      background: rgba(201,168,76,0.08);
+    }
+
+    /* ------------------------------------------------
+       STICKY WHATSAPP BUTTON
+    ------------------------------------------------ */
+    .whatsapp-sticky {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      width: 58px; height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .whatsapp-sticky:hover {
+      transform: scale(1.12);
+      box-shadow: 0 10px 36px rgba(37,211,102,0.55);
+    }
+
+    /* Expanding pulse ring */
+    .whatsapp-pulse {
+      position: absolute;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: rgba(37,211,102,0.45);
+      animation: wa-pulse 2.4s ease-out infinite;
+    }
+    @keyframes wa-pulse {
+      0%   { transform: scale(1);   opacity: 0.7; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* Tooltip that appears on hover */
+    .whatsapp-tooltip {
+      position: absolute;
+      right: calc(100% + 12px);
+      background: #1a1a2e;
+      color: #f5f0e8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.4rem 0.75rem;
+      white-space: nowrap;
+      border: 1px solid rgba(201,168,76,0.3);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .whatsapp-tooltip::after {
+      content: "";
+      position: absolute;
+      top: 50%; right: -6px;
+      transform: translateY(-50%);
+      border-width: 5px 0 5px 6px;
+      border-style: solid;
+      border-color: transparent transparent transparent rgba(201,168,76,0.3);
+    }
+    .whatsapp-sticky:hover .whatsapp-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ------------------------------------------------
+       HOURS & LOCATION SECTION STYLES
+    ------------------------------------------------ */
+    .hours-section {
+      background: linear-gradient(180deg, #1a1a2e 0%, #16213e 60%, #1a1a2e 100%);
+    }
+
+    /* Hours card wrapper */
+    .hours-card {
+      border: 1px solid rgba(201, 168, 76, 0.18);
+      background: #16213e;
+      overflow: hidden;
+    }
+
+    .hours-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 1.8rem;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.12);
+    }
+
+    /* Open/Closed badge */
+    .status-badge-open, .status-badge-closed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 0;
+    }
+    .status-badge-open   { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+    .status-badge-closed { background: rgba(239,68,68,0.1);  color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+
+    .status-dot-open, .status-dot-closed {
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    }
+    .status-dot-open   { background: #4ade80; box-shadow: 0 0 6px rgba(74,222,128,0.6); animation: pulse-green 2s infinite; }
+    .status-dot-closed { background: #f87171; }
+
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 4px rgba(74,222,128,0.5); }
+      50%       { box-shadow: 0 0 10px rgba(74,222,128,0.9); }
+    }
+
+    /* Hours list rows */
+    .hours-list { list-style: none; padding: 0; margin: 0; }
+    .hours-row {
+      display: flex;
+      align-items: center;
+      padding: 0.9rem 1.8rem;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.07);
+      transition: background 0.2s ease;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row.today {
+      background: rgba(201, 168, 76, 0.07);
+      border-left: 2px solid #c9a84c;
+      padding-left: calc(1.8rem - 2px);
+    }
+
+    .hours-day {
+      font-size: 0.85rem;
+      color: #c8bfaf;
+      min-width: 110px;
+      letter-spacing: 0.03em;
+    }
+    .hours-row.today .hours-day { color: #c9a84c; font-weight: 600; }
+
+    .hours-dots {
+      flex: 1;
+      border-bottom: 1px dashed rgba(201,168,76,0.2);
+      margin: 0 0.75rem;
+    }
+
+    .hours-time {
+      font-size: 0.85rem;
+      color: #f5f0e8;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .hours-card-footer {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 1rem 1.8rem;
+      background: rgba(201,168,76,0.04);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      font-size: 0.75rem;
+      color: #c8bfaf;
+      line-height: 1.6;
+    }
+
+    /* Address card */
+    .address-card {
+      border: 1px solid rgba(201, 168, 76, 0.18);
+      background: #16213e;
+      padding: 1.8rem;
+    }
+
+    /* Decorative map placeholder */
+    .map-placeholder {
+      position: relative;
+      height: 220px;
+      background: #0f1929;
+      border: 1px solid rgba(201, 168, 76, 0.18);
+      overflow: hidden;
+    }
+    .map-grid-overlay { position: absolute; inset: 0; }
+    .map-label {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(26,26,46,0.9);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.7rem;
+      color: #c8bfaf;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    /* Transport info strip */
+    .transport-strip {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid rgba(201, 168, 76, 0.18);
+      background: #16213e;
+    }
+    .transport-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.1rem 1.4rem;
+    }
+    .transport-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .transport-divider {
+      width: 1px;
+      background: rgba(201, 168, 76, 0.12);
+      margin: 0.8rem 0;
+    }
+
+    /* Scroll-reveal for hours section */
+    .hrs-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .hrs-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ------------------------------------------------
+       SERVICES SECTION STYLES
+    ------------------------------------------------ */
+    .services-section {
+      background: #1a1a2e;
+    }
+
+    /* Individual service card */
+    .service-card {
+      background: #16213e;
+      border: 1px solid rgba(201, 168, 76, 0.12);
+      overflow: hidden;
+      transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(201, 168, 76, 0.45);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(201,168,76,0.08);
+    }
+
+    /* Image wrapper - fixed height */
+    .service-card-img-wrap {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+    }
+
+    /* The photo itself with zoom on hover */
+    .service-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .service-card:hover .service-card-img {
+      transform: scale(1.07);
+    }
+
+    /* Gold overlay that slides up on hover */
+    .service-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(201,168,76,0.85) 0%, rgba(26,26,46,0.5) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 1.5rem;
+    }
+    .service-card:hover .service-card-overlay {
+      opacity: 1;
+    }
+
+    /* Button inside the overlay */
+    .service-card-overlay-btn {
+      background: #1a1a2e;
+      color: #c9a84c;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.6rem 1.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid #c9a84c;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .service-card-overlay-btn:hover {
+      background: #c9a84c;
+      color: #1a1a2e;
+    }
+
+    /* Price badge pinned to top-right of the image */
+    .service-price-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #1a1a2e;
+      border: 1px solid #c9a84c;
+      color: #c9a84c;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.35rem 0.8rem;
+      z-index: 2;
+      letter-spacing: 0.05em;
+    }
+
+    /* Card body padding */
+    .service-card-body {
+      padding: 1.6rem 1.8rem 1.8rem;
+    }
+
+    /* Small tag pill (Most Popular, Timeless, etc.) */
+    .service-tag {
+      flex-shrink: 0;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: #c9a84c;
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+
+    /* Gold-filled premium tag */
+    .premium-tag {
+      background: rgba(201,168,76,0.15);
+      border-color: #c9a84c;
+    }
+
+    /* Scroll-reveal for services */
+    .svc-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .svc-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ------------------------------------------------
+       ABOUT SECTION STYLES
+    ------------------------------------------------ */
+    .about-section {
+      background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+    }
+
+    /* Scroll-reveal animation for about section elements */
+    .about-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .about-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle zoom on the about image when in view */
+    .about-img-zoom {
+      transition: transform 1.2s ease;
+    }
+    .about-img-zoom:hover {
+      transform: scale(1.04);
+    }
+    /* Thin horizontal gold ornament lines flanking text */
+    .ornament-line {
+      display: inline-block;
+      width: 50px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #c9a84c);
+      vertical-align: middle;
+      margin: 0 14px;
+    }
+    .ornament-line.reverse {
+      background: linear-gradient(to left, transparent, #c9a84c);
+    }
+  </style>
+</head>
+
+<body class="font-body antialiased">
+
+  <!-- ============================================================
+       NAVIGATION BAR START
+  ============================================================ -->
+  <header
+    id="navbar"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-obsidian/80 backdrop-blur-md border-b border-gold/10"
+  >
+    <nav class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-20">
+
+      <!-- LOGO -->
+      <a href="#home" class="flex flex-col leading-tight group">
+        <span class="font-display text-xl font-bold text-gold group-hover:text-gold-light transition-colors duration-300" style="letter-spacing: 0.18em;">OBSIDIAN</span>
+        <span class="font-display text-xs font-light text-cream-muted group-hover:text-cream transition-colors duration-300" style="letter-spacing: 0.35em;">&amp; GOLD</span>
+      </a>
+
+      <!-- DESKTOP NAV LINKS -->
+      <ul class="hidden md:flex items-center gap-10">
+        <li><a href="#about"    class="nav-link text-cream-muted hover:text-cream text-sm uppercase font-medium transition-colors duration-300" style="letter-spacing:0.15em;">About</a></li>
+        <li><a href="#services" class="nav-link text-cream-muted hover:text-cream text-sm uppercase font-medium transition-colors duration-300" style="letter-spacing:0.15em;">Services</a></li>
+        <li><a href="#hours"    class="nav-link text-cream-muted hover:text-cream text-sm uppercase font-medium transition-colors duration-300" style="letter-spacing:0.15em;">Hours</a></li>
+        <li><a href="#contact"  class="nav-link text-cream-muted hover:text-cream text-sm uppercase font-medium transition-colors duration-300" style="letter-spacing:0.15em;">Contact</a></li>
+      </ul>
+
+      <!-- BOOK NOW BUTTON -->
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 border border-gold text-gold hover:bg-gold hover:text-obsidian font-semibold text-sm px-6 py-2.5 transition-all duration-300 uppercase" style="letter-spacing: 0.12em;">
+        Book Now
+      </a>
+
+      <!-- MOBILE HAMBURGER -->
+      <button id="mobile-menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Open mobile menu" onclick="toggleMobileMenu()">
+        <span class="block w-6 h-0.5 bg-gold transition-all duration-300"></span>
+        <span class="block w-4 h-0.5 bg-gold transition-all duration-300 ml-auto"></span>
+        <span class="block w-6 h-0.5 bg-gold transition-all duration-300"></span>
+      </button>
+    </nav>
+
+    <!-- MOBILE DROPDOWN -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian border-t border-gold/10 px-6 py-6 flex flex-col gap-5">
+      <a href="#about"    onclick="closeMobileMenu()" class="text-cream-muted hover:text-gold text-sm uppercase tracking-widest transition-colors">About</a>
+      <a href="#services" onclick="closeMobileMenu()" class="text-cream-muted hover:text-gold text-sm uppercase tracking-widest transition-colors">Services</a>
+      <a href="#hours"    onclick="closeMobileMenu()" class="text-cream-muted hover:text-gold text-sm uppercase tracking-widest transition-colors">Hours</a>
+      <a href="#contact"  onclick="closeMobileMenu()" class="text-cream-muted hover:text-gold text-sm uppercase tracking-widest transition-colors">Contact</a>
+      <a href="#contact"  onclick="closeMobileMenu()" class="mt-2 text-center border border-gold text-gold hover:bg-gold hover:text-obsidian text-sm font-semibold px-6 py-3 uppercase transition-all duration-300" style="letter-spacing:0.12em;">Book Now</a>
+    </div>
+  </header>
+  <!-- NAVIGATION BAR END -->
+
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION START
+         Full-screen background image with dark overlay.
+         Contains: eyebrow label, business name, divider, slogan,
+         description snippet, two CTA buttons, and scroll indicator.
+    ============================================================ -->
+    <section id="home" class="hero-section">
+      <div class="hero-content max-w-4xl mx-auto">
+
+        <!-- Eyebrow label - small text above the main title -->
+        <p class="fade-up-1 text-gold text-xs uppercase mb-5" style="letter-spacing: 0.45em;">
+          <span class="ornament-line reverse"></span>
+          Kuala Lumpur's Finest
+          <span class="ornament-line"></span>
+        </p>
+
+        <!-- Main Business Name -->
+        <h1 class="fade-up-2 font-display font-black text-cream leading-none mb-2" style="font-size: clamp(3rem, 9vw, 7rem); letter-spacing: 0.04em;">
+          Obsidian
+        </h1>
+        <h1 class="fade-up-2 font-display font-black leading-none mb-8" style="font-size: clamp(3rem, 9vw, 7rem); letter-spacing: 0.04em; color: #c9a84c;">
+          &amp; Gold
+        </h1>
+
+        <!-- Gold divider ornament -->
+        <div class="fade-up-3 flex items-center justify-center gap-4 mb-8">
+          <div style="width:40px; height:1px; background:#c9a84c; opacity:0.6;"></div>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="0" width="2" height="16" fill="#c9a84c" opacity="0.8"/>
+            <rect x="0" y="7" width="16" height="2" fill="#c9a84c" opacity="0.8"/>
+            <rect x="4.5" y="4.5" width="7" height="7" stroke="#c9a84c" stroke-width="1" fill="none" opacity="0.5" transform="rotate(45 8 8)"/>
+          </svg>
+          <div style="width:40px; height:1px; background:#c9a84c; opacity:0.6;"></div>
+        </div>
+
+        <!-- Slogan -->
+        <p class="fade-up-3 font-display italic text-cream-muted mb-6" style="font-size: clamp(1.1rem, 3vw, 1.6rem); letter-spacing: 0.02em;">
+          "Where Every Cut Tells a Story."
+        </p>
+
+        <!-- Short tagline description -->
+        <p class="fade-up-4 text-cream-muted font-light leading-relaxed mb-10 max-w-xl mx-auto" style="font-size: 0.95rem; letter-spacing: 0.01em;">
+          Kuala Lumpur's most distinguished grooming destination — where old-world barbering tradition meets contemporary luxury.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="fade-up-5 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contact" class="btn-gold font-display">
+            Book Your Session
+          </a>
+          <a href="#services" class="btn-outline">
+            View Services
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Scroll down indicator at the very bottom of the hero -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-60">
+        <span class="text-cream-muted text-xs uppercase" style="letter-spacing: 0.3em;">Scroll</span>
+        <div class="scroll-bounce">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 7L10 13L15 7" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <!-- HERO SECTION END -->
+
+
+
+    <!-- ============================================================
+         ABOUT US SECTION START
+         Two-column layout: story text on the left, image on the right.
+         Includes: eyebrow label, heading, gold divider, about text,
+         three key stats, and a signature quote.
+    ============================================================ -->
+    <section id="about" class="about-section py-28 px-6 lg:px-0">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Two-column grid: text | image -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+          <!-- LEFT COLUMN: Text Content -->
+          <div class="lg:pr-8">
+
+            <!-- Eyebrow label -->
+            <p class="text-gold text-xs uppercase mb-5 tracking-widest about-reveal" style="letter-spacing: 0.4em;">
+              Our Story
+            </p>
+
+            <!-- Section Heading -->
+            <h2 class="font-display font-bold text-cream leading-tight mb-6 about-reveal" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
+              Crafted for the<br />
+              <span style="color:#c9a84c;">Modern Gentleman.</span>
+            </h2>
+
+            <!-- Gold divider line -->
+            <div class="about-reveal" style="width:60px; height:2px; background:linear-gradient(to right, #c9a84c, #e8c97a); margin-bottom: 2rem;"></div>
+
+            <!-- About Us Text (2 sentences as specified) -->
+            <p class="text-cream-muted leading-relaxed mb-5 about-reveal" style="font-size: 1.05rem; line-height: 1.9;">
+              Obsidian &amp; Gold is Kuala Lumpur's most distinguished destination for the modern gentleman, blending old-world barbering tradition with contemporary luxury to deliver an experience as sharp as your style.
+            </p>
+            <p class="text-cream-muted leading-relaxed mb-10 about-reveal" style="font-size: 1.05rem; line-height: 1.9;">
+              From our meticulously trained master barbers to our hand-selected premium grooming products, every detail in our lounge is curated so that you leave not just looking exceptional — but feeling it.
+            </p>
+
+            <!-- Three Key Stats -->
+            <div class="grid grid-cols-3 gap-6 mb-12 about-reveal">
+              <div class="border-l-2 pl-4" style="border-color: #c9a84c;">
+                <p class="font-display font-bold text-gold text-3xl mb-1">10+</p>
+                <p class="text-cream-muted text-xs uppercase" style="letter-spacing:0.12em;">Years<br/>of Mastery</p>
+              </div>
+              <div class="border-l-2 pl-4" style="border-color: #c9a84c;">
+                <p class="font-display font-bold text-gold text-3xl mb-1">5K+</p>
+                <p class="text-cream-muted text-xs uppercase" style="letter-spacing:0.12em;">Satisfied<br/>Clients</p>
+              </div>
+              <div class="border-l-2 pl-4" style="border-color: #c9a84c;">
+                <p class="font-display font-bold text-gold text-3xl mb-1">4</p>
+                <p class="text-cream-muted text-xs uppercase" style="letter-spacing:0.12em;">Master<br/>Barbers</p>
+              </div>
+            </div>
+
+            <!-- Signature Quote Block -->
+            <blockquote class="about-reveal pl-5" style="border-left: 2px solid rgba(201,168,76,0.35);">
+              <p class="font-display italic text-cream-muted mb-3" style="font-size: 1.1rem; line-height: 1.7;">
+                "A great cut is not just a haircut — it is a ritual, a statement, a mark of a man who takes himself seriously."
+              </p>
+              <cite class="text-gold text-xs uppercase not-italic" style="letter-spacing:0.2em;">— Razif Hakimi, Founder</cite>
+            </blockquote>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Image with decorative gold frame -->
+          <div class="relative about-reveal">
+
+            <!-- Decorative offset gold border (behind the image) -->
+            <div class="absolute hidden lg:block"
+              style="top: 24px; left: 24px; right: -24px; bottom: -24px; border: 1.5px solid rgba(201,168,76,0.3); z-index: 0;">
+            </div>
+
+            <!-- Main about image -->
+            <div class="relative z-10 overflow-hidden" style="aspect-ratio: 4/5;">
+              <img
+                src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80"
+                alt="Master barber at work in Obsidian & Gold lounge"
+                class="w-full h-full object-cover about-img-zoom"
+                loading="lazy"
+              />
+              <!-- Subtle dark gradient at the bottom of the image -->
+              <div class="absolute inset-x-0 bottom-0 h-1/3"
+                style="background: linear-gradient(to top, rgba(26,26,46,0.6), transparent);">
+              </div>
+            </div>
+
+            <!-- Small floating credential badge -->
+            <div class="absolute bottom-6 left-6 z-20 bg-obsidian border border-gold/30 px-5 py-4">
+              <p class="text-gold text-xs uppercase mb-1" style="letter-spacing:0.2em;">Est.</p>
+              <p class="font-display font-bold text-cream text-2xl">2014</p>
+              <p class="text-cream-muted text-xs uppercase mt-1" style="letter-spacing:0.1em;">Bukit Bintang, KL</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ABOUT US SECTION END -->
+
+
+    <!-- ============================================================
+         SERVICES SECTION START
+         A 2x2 grid of service cards, each with: image, name,
+         short description, price tag, and a booking CTA link.
+    ============================================================ -->
+    <section id="services" class="services-section py-28 px-6">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Section Header -->
+        <div class="text-center mb-20 svc-reveal">
+          <p class="text-gold text-xs uppercase mb-4" style="letter-spacing: 0.45em;">What We Offer</p>
+          <h2 class="font-display font-bold text-cream mb-6 leading-tight" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
+            Our <span style="color:#c9a84c;">Signature</span> Services
+          </h2>
+          <div class="gold-divider mb-6"></div>
+          <p class="text-cream-muted max-w-xl mx-auto leading-relaxed" style="font-size:0.95rem;">
+            Every service is a meticulously crafted experience — not a rushed appointment. Our master barbers take the time your appearance deserves.
+          </p>
+        </div>
+
+        <!-- 2x2 Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <!-- ─── SERVICE CARD 1: The Signature Cut ─── -->
+          <div class="service-card svc-reveal group">
+            <!-- Card Image -->
+            <div class="service-card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80"
+                alt="The Signature Cut service"
+                class="service-card-img"
+                loading="lazy"
+              />
+              <!-- Gold hover overlay -->
+              <div class="service-card-overlay">
+                <a href="#contact" class="service-card-overlay-btn">Book This Service</a>
+              </div>
+              <!-- Price badge (top right) -->
+              <div class="service-price-badge">RM 85</div>
+            </div>
+            <!-- Card Content -->
+            <div class="service-card-body">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="font-display font-bold text-cream text-xl">The Signature Cut</h3>
+                <span class="service-tag">Most Popular</span>
+              </div>
+              <p class="text-cream-muted text-sm leading-relaxed mb-5">
+                Our flagship haircut — includes a precision cut, scalp massage, hot towel refresh, and a premium styling finish. The complete grooming ritual in one sitting.
+              </p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#c9a84c" stroke-width="1.2"/><path d="M7 4v3.5l2 1.5" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  <span class="text-cream-muted text-xs" style="letter-spacing:0.05em;">45 – 60 min</span>
+                </div>
+                <a href="#contact" class="text-gold text-xs uppercase font-semibold hover:text-gold-light transition-colors group-hover:underline" style="letter-spacing:0.15em;">Reserve →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── SERVICE CARD 2: Classic Hot Towel Shave ─── -->
+          <div class="service-card svc-reveal group">
+            <div class="service-card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1574500297847-cf87349acdf1?auto=format&fit=crop&w=800&q=80"
+                alt="Classic Hot Towel Shave service"
+                class="service-card-img"
+                loading="lazy"
+              />
+              <div class="service-card-overlay">
+                <a href="#contact" class="service-card-overlay-btn">Book This Service</a>
+              </div>
+              <div class="service-price-badge">RM 65</div>
+            </div>
+            <div class="service-card-body">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="font-display font-bold text-cream text-xl">Classic Hot Towel Shave</h3>
+                <span class="service-tag">Timeless</span>
+              </div>
+              <p class="text-cream-muted text-sm leading-relaxed mb-5">
+                An old-world straight razor shave elevated for the modern man. Warm towels, pre-shave oil, and our signature cooling balm leave your skin immaculate.
+              </p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#c9a84c" stroke-width="1.2"/><path d="M7 4v3.5l2 1.5" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  <span class="text-cream-muted text-xs" style="letter-spacing:0.05em;">30 – 45 min</span>
+                </div>
+                <a href="#contact" class="text-gold text-xs uppercase font-semibold hover:text-gold-light transition-colors group-hover:underline" style="letter-spacing:0.15em;">Reserve →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── SERVICE CARD 3: The Executive Package ─── -->
+          <div class="service-card svc-reveal group">
+            <div class="service-card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80"
+                alt="The Executive Package service"
+                class="service-card-img"
+                loading="lazy"
+              />
+              <div class="service-card-overlay">
+                <a href="#contact" class="service-card-overlay-btn">Book This Service</a>
+              </div>
+              <div class="service-price-badge">RM 140</div>
+            </div>
+            <div class="service-card-body">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="font-display font-bold text-cream text-xl">The Executive Package</h3>
+                <span class="service-tag premium-tag">Premium</span>
+              </div>
+              <p class="text-cream-muted text-sm leading-relaxed mb-5">
+                The ultimate head-to-toe grooming session. Includes our Signature Cut, Classic Hot Towel Shave, deep-cleanse hair wash, and a complimentary glass of whisky.
+              </p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#c9a84c" stroke-width="1.2"/><path d="M7 4v3.5l2 1.5" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  <span class="text-cream-muted text-xs" style="letter-spacing:0.05em;">90 – 120 min</span>
+                </div>
+                <a href="#contact" class="text-gold text-xs uppercase font-semibold hover:text-gold-light transition-colors group-hover:underline" style="letter-spacing:0.15em;">Reserve →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── SERVICE CARD 4: Beard Sculpting & Styling ─── -->
+          <div class="service-card svc-reveal group">
+            <div class="service-card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1595152772835-219674b2a163?auto=format&fit=crop&w=800&q=80"
+                alt="Beard Sculpting and Styling service"
+                class="service-card-img"
+                loading="lazy"
+              />
+              <div class="service-card-overlay">
+                <a href="#contact" class="service-card-overlay-btn">Book This Service</a>
+              </div>
+              <div class="service-price-badge">RM 55</div>
+            </div>
+            <div class="service-card-body">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="font-display font-bold text-cream text-xl">Beard Sculpting &amp; Styling</h3>
+                <span class="service-tag">Specialist</span>
+              </div>
+              <p class="text-cream-muted text-sm leading-relaxed mb-5">
+                Precision beard shaping tailored to your face structure — trimmed, defined, and finished with our signature beard oil blend. From stubble to full beard, we perfect it.
+              </p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#c9a84c" stroke-width="1.2"/><path d="M7 4v3.5l2 1.5" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  <span class="text-cream-muted text-xs" style="letter-spacing:0.05em;">25 – 40 min</span>
+                </div>
+                <a href="#contact" class="text-gold text-xs uppercase font-semibold hover:text-gold-light transition-colors group-hover:underline" style="letter-spacing:0.15em;">Reserve →</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- End of grid -->
+
+        <!-- Bottom CTA -->
+        <div class="text-center mt-16 svc-reveal">
+          <p class="text-cream-muted text-sm mb-6" style="letter-spacing:0.05em;">
+            Not sure which service is right for you?
+          </p>
+          <a href="#contact" class="btn-outline">
+            Chat With Us on WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </section>
+    <!-- SERVICES SECTION END -->
+
+
+    <!-- ============================================================
+         HOURS & LOCATION SECTION START
+         Two-column layout: operating hours on the left,
+         address + map card on the right.
+         JavaScript highlights today's operating hours automatically.
+    ============================================================ -->
+    <section id="hours" class="hours-section py-28 px-6">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Section Header -->
+        <div class="text-center mb-20 hrs-reveal">
+          <p class="text-gold text-xs uppercase mb-4" style="letter-spacing: 0.45em;">Find Us</p>
+          <h2 class="font-display font-bold text-cream mb-6 leading-tight" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
+            Hours &amp; <span style="color:#c9a84c;">Location</span>
+          </h2>
+          <div class="gold-divider mb-6"></div>
+          <p class="text-cream-muted max-w-md mx-auto leading-relaxed" style="font-size:0.95rem;">
+            Walk-ins welcome. Appointments are recommended to guarantee your preferred barber and time slot.
+          </p>
+        </div>
+
+        <!-- Two-column grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+          <!-- LEFT: Operating Hours Card -->
+          <div class="hours-card hrs-reveal">
+            <!-- Card header -->
+            <div class="hours-card-header">
+              <div class="flex items-center gap-3">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <circle cx="10" cy="10" r="8.5" stroke="#c9a84c" stroke-width="1.4"/>
+                  <path d="M10 5.5V10.5L13.5 13" stroke="#c9a84c" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span class="font-display font-semibold text-cream text-lg" style="letter-spacing:0.05em;">Operating Hours</span>
+              </div>
+              <!-- Live open/closed badge — set by JS -->
+              <div id="status-badge" class="status-badge-closed">
+                <span id="status-dot" class="status-dot-closed"></span>
+                <span id="status-text">Checking...</span>
+              </div>
+            </div>
+
+            <!-- Hours list — one row per day -->
+            <ul class="hours-list">
+              <!-- data-open / data-close are 24h integers for JS comparison -->
+              <li class="hours-row" data-day="1" data-open="10" data-close="21">
+                <span class="hours-day">Monday</span>
+                <span class="hours-dots"></span>
+                <span class="hours-time">10:00 AM – 9:00 PM</span>
+              </li>
+              <li class="hours-row" data-day="2" data-open="10" data-close="21">
+                <span class="hours-day">Tuesday</span>
+                <span class="hours-dots"></span>
+                <span class="hours-time">10:00 AM – 9:00 PM</span>
+              </li>
+              <li class="hours-row" data-day="3" data-open="10" data-close="21">
+                <span class="hours-day">Wednesday</span>
+                <span class="hours-dots"></span>
+                <span class="hours-time">10:00 AM – 9:00 PM</span>
+              </li>
+              <li class="hours-row" data-day="4" data-open="10" data-close="21">
+                <span class="hours-day">Thursday</span>
+                <span class="hours-dots"></span>
+                <span class="hours-time">10:00 AM – 9:00 PM</span>
+              </li>
+              <li class="hours-row" data-day="5" data-open="10" data-close="21">
+                <span class="hours-day">Friday</span>
+                <span class="hours-dots"></span>
+                <span class="hours-time">10:00 AM – 9:00 PM</span>
+              </li>
+              <li class="hours-row" data-day="6" data-open="9" data-close="22">
+                <span class="hours-day">Saturday</span>
+                <span class="hours-dots"></span>
+                <span class="hours-time">9:00 AM – 10:00 PM</span>
+              </li>
+              <li class="hours-row" data-day="0" data-open="11" data-close="19">
+                <span class="hours-day">Sunday</span>
+                <span class="hours-dots"></span>
+                <span class="hours-time">11:00 AM – 7:00 PM</span>
+              </li>
+            </ul>
+
+            <!-- Appointment note at the bottom of the card -->
+            <div class="hours-card-footer">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="flex-shrink-0 mt-0.5">
+                <circle cx="7" cy="7" r="6" stroke="#c9a84c" stroke-width="1.2"/>
+                <path d="M7 4.5V7.5" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="7" cy="9.5" r="0.6" fill="#c9a84c"/>
+              </svg>
+              <span>Public holiday hours may vary. Check our WhatsApp for real-time updates.</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: Address & Map Card -->
+          <div class="flex flex-col gap-8 hrs-reveal">
+
+            <!-- Address block -->
+            <div class="address-card">
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 mt-1">
+                  <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <path d="M11 2C7.686 2 5 4.686 5 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.314-2.686-6-6-6z" stroke="#c9a84c" stroke-width="1.4"/>
+                    <circle cx="11" cy="8" r="2" stroke="#c9a84c" stroke-width="1.4"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-gold text-xs uppercase mb-2" style="letter-spacing:0.25em;">Our Address</p>
+                  <p class="font-display font-semibold text-cream text-lg leading-snug mb-1">Obsidian &amp; Gold</p>
+                  <p class="text-cream-muted text-sm leading-relaxed">
+                    42 Jalan Pavilion<br/>
+                    Bukit Bintang<br/>
+                    50450 Kuala Lumpur<br/>
+                    Malaysia
+                  </p>
+                  <a
+                    href="https://maps.google.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-gold text-xs uppercase font-semibold mt-4 hover:text-gold-light transition-colors"
+                    style="letter-spacing:0.15em;"
+                  >
+                    Open in Google Maps
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative "map" placeholder -->
+            <div class="map-placeholder">
+              <!-- Street grid lines — purely decorative -->
+              <div class="map-grid-overlay">
+                <svg width="100%" height="100%" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Horizontal streets -->
+                  <line x1="0" y1="60"  x2="400" y2="60"  stroke="#c9a84c" stroke-width="6"  stroke-opacity="0.18"/>
+                  <line x1="0" y1="110" x2="400" y2="110" stroke="#c9a84c" stroke-width="3"  stroke-opacity="0.1"/>
+                  <line x1="0" y1="160" x2="400" y2="160" stroke="#c9a84c" stroke-width="6"  stroke-opacity="0.18"/>
+                  <!-- Vertical streets -->
+                  <line x1="80"  y1="0" x2="80"  y2="220" stroke="#c9a84c" stroke-width="3"  stroke-opacity="0.1"/>
+                  <line x1="160" y1="0" x2="160" y2="220" stroke="#c9a84c" stroke-width="6"  stroke-opacity="0.18"/>
+                  <line x1="260" y1="0" x2="260" y2="220" stroke="#c9a84c" stroke-width="3"  stroke-opacity="0.1"/>
+                  <line x1="340" y1="0" x2="340" y2="220" stroke="#c9a84c" stroke-width="6"  stroke-opacity="0.18"/>
+                  <!-- City blocks (rectangles) -->
+                  <rect x="90"  y="70"  width="60"  height="35" fill="#c9a84c" fill-opacity="0.06" rx="2"/>
+                  <rect x="90"  y="118" width="60"  height="35" fill="#c9a84c" fill-opacity="0.06" rx="2"/>
+                  <rect x="170" y="10"  width="82"  height="44" fill="#c9a84c" fill-opacity="0.06" rx="2"/>
+                  <rect x="170" y="118" width="82"  height="35" fill="#c9a84c" fill-opacity="0.06" rx="2"/>
+                  <rect x="270" y="70"  width="62"  height="35" fill="#c9a84c" fill-opacity="0.06" rx="2"/>
+                  <rect x="270" y="118" width="62"  height="35" fill="#c9a84c" fill-opacity="0.06" rx="2"/>
+                  <!-- Location pin pulse ring -->
+                  <circle cx="160" cy="60" r="22" stroke="#c9a84c" stroke-width="1.5" stroke-opacity="0.3" fill="none"/>
+                  <circle cx="160" cy="60" r="14" stroke="#c9a84c" stroke-width="1" stroke-opacity="0.5" fill="rgba(201,168,76,0.1)"/>
+                  <!-- Pin dot -->
+                  <circle cx="160" cy="60" r="6" fill="#c9a84c"/>
+                </svg>
+              </div>
+              <!-- Text label over map -->
+              <div class="map-label">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z" fill="#c9a84c"/>
+                  <circle cx="8" cy="6" r="2" fill="#1a1a2e"/>
+                </svg>
+                <span>42 Jalan Pavilion, Bukit Bintang</span>
+              </div>
+            </div>
+
+            <!-- Transport info strip -->
+            <div class="transport-strip">
+              <div class="transport-item">
+                <span class="transport-icon">🚇</span>
+                <div>
+                  <p class="text-cream text-xs font-semibold mb-0.5">By MRT</p>
+                  <p class="text-cream-muted text-xs">Bukit Bintang Station · 3 min walk</p>
+                </div>
+              </div>
+              <div class="transport-divider"></div>
+              <div class="transport-item">
+                <span class="transport-icon">🅿️</span>
+                <div>
+                  <p class="text-cream text-xs font-semibold mb-0.5">Parking</p>
+                  <p class="text-cream-muted text-xs">Pavilion KL Mall Basement · 5 min walk</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- HOURS & LOCATION SECTION END -->
+
+
+  </main>
+
+
+  <!-- ============================================================
+       CONTACT BANNER SECTION START
+       Full-width dark-gold call-to-action banner above the footer.
+       Anchored as #contact so all CTA buttons scroll here.
+  ============================================================ -->
+  <section id="contact" class="contact-banner">
+    <div class="contact-banner-inner max-w-7xl mx-auto px-6 py-24 text-center">
+
+      <!-- Eyebrow -->
+      <p class="text-gold text-xs uppercase mb-5 cta-reveal" style="letter-spacing:0.45em;">Get In Touch</p>
+
+      <!-- Heading -->
+      <h2 class="font-display font-bold text-cream leading-tight mb-6 cta-reveal" style="font-size: clamp(2rem, 5vw, 3.2rem);">
+        Ready for Your Best Cut <span style="color:#c9a84c;">Yet?</span>
+      </h2>
+
+      <!-- Divider -->
+      <div class="gold-divider mb-8 cta-reveal"></div>
+
+      <!-- Sub-text -->
+      <p class="text-cream-muted max-w-lg mx-auto leading-relaxed mb-12 cta-reveal" style="font-size:0.95rem;">
+        Reach us directly on WhatsApp to book your appointment, ask about our services, or simply say hello. We respond within minutes.
+      </p>
+
+      <!-- WhatsApp CTA Button -->
+      <a
+        href="https://wa.me/60123456789?text=Hi%20Obsidian%20%26%20Gold%2C%20I%27d%20like%20to%20book%20an%20appointment."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-reveal whatsapp-main-btn"
+      >
+        <!-- WhatsApp SVG icon -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp Us Now — +60 12-345 6789
+      </a>
+
+      <!-- Alternate contact note -->
+      <p class="text-cream-muted text-xs mt-8 cta-reveal" style="letter-spacing:0.05em;">
+        Prefer a walk-in? You are always welcome. No appointment needed during off-peak hours.
+      </p>
+
+    </div>
+  </section>
+  <!-- CONTACT BANNER SECTION END -->
+
+
+  <!-- ============================================================
+       FOOTER START
+       Four-column layout: Brand | Quick Links | Services | Contact
+       Includes: logo, tagline, nav links, social icons, copyright.
+  ============================================================ -->
+  <footer class="site-footer">
+
+    <!-- Top footer grid -->
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+
+        <!-- COLUMN 1: Brand -->
+        <div class="lg:col-span-1">
+          <!-- Logo mark -->
+          <div class="mb-5">
+            <p class="font-display text-2xl font-bold text-gold" style="letter-spacing:0.18em;">OBSIDIAN</p>
+            <p class="font-display text-xs font-light text-cream-muted" style="letter-spacing:0.35em;">&amp; GOLD</p>
+          </div>
+          <div style="width:40px; height:1.5px; background:linear-gradient(to right, #c9a84c, #e8c97a); margin-bottom:1.2rem;"></div>
+          <p class="text-cream-muted text-sm leading-relaxed mb-6" style="max-width:220px;">
+            The Premier Men's Grooming Lounge — where every cut tells a story.
+          </p>
+          <!-- Social Icons -->
+          <div class="flex items-center gap-4">
+            <!-- Instagram -->
+            <a href="#" aria-label="Instagram" class="social-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" aria-label="Facebook" class="social-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#" aria-label="TikTok" class="social-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#hours">Hours &amp; Location</a></li>
+            <li><a href="#contact">Book an Appointment</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 3: Services -->
+        <div>
+          <h4 class="footer-heading">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services">The Signature Cut — RM 85</a></li>
+            <li><a href="#services">Classic Hot Towel Shave — RM 65</a></li>
+            <li><a href="#services">The Executive Package — RM 140</a></li>
+            <li><a href="#services">Beard Sculpting &amp; Styling — RM 55</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 4: Contact -->
+        <div>
+          <h4 class="footer-heading">Contact Us</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z" stroke="#c9a84c" stroke-width="1.2"/><circle cx="8" cy="6" r="1.5" stroke="#c9a84c" stroke-width="1.2"/></svg>
+              <span>42 Jalan Pavilion, Bukit Bintang, 50450 Kuala Lumpur</span>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:#c9a84c;">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              <a href="https://wa.me/60123456789" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">+60 12-345 6789</a>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#c9a84c" stroke-width="1.2"/><path d="M8 4.5v4l2.5 1.5" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/></svg>
+              <span>Mon–Fri: 10AM–9PM<br/>Sat: 9AM–10PM · Sun: 11AM–7PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Gold separator line -->
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div style="height:1px; background:linear-gradient(to right, transparent, rgba(201,168,76,0.35), transparent);"></div>
+    </div>
+
+    <!-- Bottom bar: copyright + tagline -->
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-7 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-cream-muted text-xs" style="letter-spacing:0.05em;">
+        &copy; 2026 Obsidian &amp; Gold. All rights reserved. &nbsp;|&nbsp; Website designed by <span style="color:#c9a84c; font-weight:600; letter-spacing:0.05em;">PKS Studio</span>.
+      </p>
+      <p class="text-cream-muted text-xs italic font-display" style="letter-spacing:0.04em;">
+        "Where Every Cut Tells a Story."
+      </p>
+      <p class="text-cream-muted text-xs" style="letter-spacing:0.05em;">
+        Built with precision. Designed with purpose.
+      </p>
+    </div>
+
+  </footer>
+  <!-- FOOTER END -->
+
+
+  <!-- ============================================================
+       STICKY WHATSAPP BUTTON
+       Always visible at bottom-right of the screen.
+       Pulses gently to attract attention.
+       Clicking opens a pre-filled WhatsApp message.
+  ============================================================ -->
+  <a
+    href="https://wa.me/60123456789?text=Hi%20Obsidian%20%26%20Gold%2C%20I%27d%20like%20to%20book%20an%20appointment."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-sticky"
+    aria-label="Chat with us on WhatsApp"
+  >
+    <!-- Animated pulse ring behind the button -->
+    <span class="whatsapp-pulse"></span>
+    <!-- WhatsApp icon -->
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <!-- Tooltip label -->
+    <span class="whatsapp-tooltip">Chat with us!</span>
+  </a>
+  <!-- STICKY WHATSAPP BUTTON END -->
+
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+
+
+
+
+    /* Scroll-reveal for Contact Banner */
+    const ctaEls = document.querySelectorAll(".cta-reveal");
+    const ctaObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add("visible"), i * 150);
+          ctaObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    ctaEls.forEach(el => ctaObserver.observe(el));
+    /* ── Hours Section: highlight today + live open/closed badge ── */
+    (function () {
+      const now       = new Date();
+      const todayDay  = now.getDay();   // 0=Sun, 1=Mon ... 6=Sat
+      const todayHour = now.getHours(); // 0-23
+
+      let isOpen = false;
+      document.querySelectorAll(".hours-row").forEach(row => {
+        const rowDay   = parseInt(row.dataset.day,   10);
+        const rowOpen  = parseInt(row.dataset.open,  10);
+        const rowClose = parseInt(row.dataset.close, 10);
+
+        if (rowDay === todayDay) {
+          row.classList.add("today");
+          isOpen = (todayHour >= rowOpen && todayHour < rowClose);
+        }
+      });
+
+      const badge   = document.getElementById("status-badge");
+      const dot     = document.getElementById("status-dot");
+      const txt     = document.getElementById("status-text");
+
+      if (isOpen) {
+        badge.className = "status-badge-open";
+        dot.className   = "status-dot-open";
+        txt.textContent = "Open Now";
+      } else {
+        badge.className = "status-badge-closed";
+        dot.className   = "status-dot-closed";
+        txt.textContent = "Closed Now";
+      }
+    })();
+
+    /* Scroll-reveal for Hours section */
+    const hrsEls = document.querySelectorAll(".hrs-reveal");
+    const hrsObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add("visible"), i * 180);
+          hrsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    hrsEls.forEach(el => hrsObserver.observe(el));
+    /* Scroll-reveal for Services section */
+    const svcEls = document.querySelectorAll(".svc-reveal");
+    const svcObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add("visible"), i * 150);
+          svcObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    svcEls.forEach(el => svcObserver.observe(el));
+    /* Scroll-reveal for About section using IntersectionObserver */
+    const revealEls = document.querySelectorAll(".about-reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add("visible"), i * 120);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => observer.observe(el));
+    /* Mobile menu toggle */
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+    function closeMobileMenu() {
+      document.getElementById("mobile-menu").classList.add("hidden");
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
